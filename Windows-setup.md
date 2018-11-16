@@ -1,0 +1,31 @@
+After extensive testing, here are several configurations that work with most or all dev-env features. All testing was done in Windows 10, although the Git Bash combination may work with Windows 7.
+
+## Windows Subsystem for Linux
+
+Ubuntu is the suggested distribution. Note that due to an SSH forwarding bug, if your Windows 10 version is 1803 or earlier, you should use Ubuntu 1604 (there is a specific entry for it in the store). If you are on Windows 10 1809 or later, then you are free to use the latest Ubuntu.
+
+* Install the native Linux Ruby [using rbenv](https://github.com/rbenv/rbenv#basic-github-checkout).
+
+* The native Linux Docker daemon won't run in WSL, so you need still need to use Docker for Windows. There are two ways of allowing docker and docker-compose commands to work in the WSL terminal:
+
+  #### Option 1 (recommended) - Linux Docker CLI connecting to Windows daemon via TCP
+
+  Follow the instructions on [this page](https://nickjanetakis.com/blog/setting-up-docker-for-windows-and-wsl-to-work-flawlessly). You will end up with the Linux Docker and Docker-compose applications installed, connecting over TCP to the Windows daemon.
+
+  #### Option 2 - Symlinks to the Windows Docker executables
+
+  Only do this if Option 1 isn't viable, e.g. you don't want to open up your Docker on a TCP port or change your volume mount locations. 
+
+  It will _not_ work with any command that needs a tty such as the `bashin` alias. You'll need to use a different shell for them (even normal Windows cmd) and run the raw docker command (e.g. `docker exec -it containername bash`), not the aliases.
+
+  Simply create the symlinks like so:
+    * `sudo ln -s '/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe' /usr/local/bin/docker`
+    * `sudo ln -s '/mnt/c/Program Files/Docker/Docker/resources/bin/docker-compose.exe' /usr/local/bin/docker-compose`
+
+## Git Bash
+
+Use the Ruby [Windows installer](https://rubyinstaller.org/). It should have modified your PATH environment variable, so `ruby --version` returns something in Git Bash.
+
+Docker for Windows should also have modified your PATH environment variable, so `docker --version` returns something in Git Bash.
+
+It will _not_ work with any command that needs a tty such as the `bashin` alias. You'll need to prefix the command with `winpty` and also use the raw docker command instead of the alias, e.g. `winpty docker exec -it containername bash`.
