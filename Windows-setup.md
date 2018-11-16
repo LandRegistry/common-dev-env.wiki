@@ -1,4 +1,4 @@
-All the instructions in this README and the scripts run by the dev-env itself assume that you will be using a Linux-like command line environment. For Windows, [Git For Windows](http://git-for-windows.github.io) or [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) will provide that.
+All the instructions in the README and the scripts run by the dev-env itself assume that you will be using a Linux-like command line environment. For Windows, [Git For Windows](http://git-for-windows.github.io) or [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) will provide that.
 
 After extensive testing, here are several configurations that work with most or all dev-env features. All testing was done in Windows 10, although the Git Bash combination may work with Windows 7.
 
