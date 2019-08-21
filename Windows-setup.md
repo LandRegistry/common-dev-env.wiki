@@ -38,6 +38,8 @@ Docker for Windows should also have modified your PATH environment variable, so 
 
 It will _not_ work with any command that needs a tty such as the `bashin` alias. You'll need to prefix the command with `winpty` and also use the raw docker command instead of the alias, e.g. `winpty docker exec -it containername bash`.
 
+**Warning!** Since you'll be using the Windows Git, but your applications will (probably) be executing in Linux containers, you need to make sure file line endings don't get transformed to Windows style during cloning, otherwise shell scripts may have issues executing in the containers. This can be achieved by setting autocrlf to false [globally](https://gist.github.com/sdchapman/8eda630c0923400e3f37dd1e886fc688), or on a per repo basis with [.gitattributes](https://stackoverflow.com/questions/52996598/how-to-express-core-autocrlf-false-with-gitattributes).
+
 ## Vagrant / VirtualBox
 
 TBC
