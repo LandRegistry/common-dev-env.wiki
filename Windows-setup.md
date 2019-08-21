@@ -26,6 +26,10 @@ Ubuntu is the suggested distribution. Note that due to an SSH forwarding bug, if
     * `sudo ln -s '/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe' /usr/local/bin/docker`
     * `sudo ln -s '/mnt/c/Program Files/Docker/Docker/resources/bin/docker-compose.exe' /usr/local/bin/docker-compose`
 
+## Windows Subsystem for Linux 2
+
+TBC
+
 ## Git Bash
 
 Use the Ruby [Windows installer](https://rubyinstaller.org/). It should have modified your PATH environment variable, so `ruby --version` returns something in Git Bash.
@@ -33,3 +37,7 @@ Use the Ruby [Windows installer](https://rubyinstaller.org/). It should have mod
 Docker for Windows should also have modified your PATH environment variable, so `docker --version` returns something in Git Bash.
 
 It will _not_ work with any command that needs a tty such as the `bashin` alias. You'll need to prefix the command with `winpty` and also use the raw docker command instead of the alias, e.g. `winpty docker exec -it containername bash`.
+
+## Vagrant / VirtualBox
+
+TBC
