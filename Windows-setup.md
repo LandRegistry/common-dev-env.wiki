@@ -42,4 +42,4 @@ It will _not_ work with any command that needs a tty such as the `bashin` alias.
 
 ## Vagrant / VirtualBox
 
-TBC
+A `Vagrantfile` is provided which will, upon `vagrant up`, create a CentOS (Linux) virtual machine containing all the prerequisites. This effectively takes Windows out of the equation entirely, although does come with the side effects you'd expect from introducing another layer (making it harder to directly access the individual containers from Windows-based tooling, for example).
