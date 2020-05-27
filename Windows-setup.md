@@ -4,13 +4,13 @@ After extensive testing, here are several configurations that work with most or 
 
 ## Windows Subsystem for Linux
 
-Ubuntu is the suggested distribution. Note that due to an SSH forwarding bug, if your Windows 10 version is 1803 or earlier, you should use Ubuntu 1604 (there is a specific entry for it in the store). If you are on Windows 10 1809 or later, then you are free to use the latest Ubuntu.
+Ubuntu is the suggested distribution. Note that due to an SSH forwarding bug, if your Windows 10 version is 1803 or earlier, you should use Ubuntu 16.04 (there is a specific entry for it in the store). If you are on Windows 10 1809 or later, then Ubuntu 18.04 is recommended (20.04 currently has [compatibility issues](https://github.com/microsoft/WSL/issues/4898) with WSL1).
 
 * If using Ubuntu, native Linux Git will already be present; otherwise it can be installed it using [your distro's package manager](https://git-scm.com/download/linux).
 
-* Install the native Linux Ruby using your distro's package manager or [rbenv](https://github.com/rbenv/rbenv#basic-github-checkout). Make sure `ruby --version` returns at least version 2.3.
+* Install the native Linux Ruby using your distro's package manager or [rbenv](https://github.com/rbenv/rbenv#basic-github-checkout). Make sure `ruby --version` returns at least version 2.5.
 
-* The native Linux Docker daemon won't run in WSL, so you need still need to use Docker for Windows. There are two ways of allowing docker and docker-compose commands to work in the WSL terminal:
+* The native Linux Docker daemon won't run in WSL1, so you need still need to use Docker for Windows. There are two ways of allowing docker and docker-compose commands to work in the WSL terminal:
 
   #### Option 1 (recommended) - Linux Docker CLI connecting to Windows daemon via TCP
 
