@@ -4,7 +4,7 @@ After extensive testing, here are several configurations that work with most or 
 
 ## Windows Subsystem for Linux
 
-Ubuntu is the suggested distribution. Note that due to an SSH forwarding bug, if your Windows 10 version is 1803 or earlier, you should use Ubuntu 16.04 (there is a specific entry for it in the store). If you are on Windows 10 1809 or later, then Ubuntu 18.04 is recommended (20.04 currently has [compatibility issues](https://github.com/microsoft/WSL/issues/4898) with WSL1).
+Ubuntu is the suggested distribution. Note that due to an SSH forwarding bug, if your Windows 10 version is 1803 or earlier, you should use Ubuntu 16.04 (there is a specific entry for it in the store). If you are on Windows 10 1809 to 20H1, then Ubuntu 18.04 is recommended (20.04 has [compatibility issues](https://github.com/microsoft/WSL/issues/4898) with WSL1). Windows 10 20H2 onwards can use the latest.
 
 * If using Ubuntu, native Linux Git will already be present; otherwise it can be installed it using [your distro's package manager](https://git-scm.com/download/linux).
 
