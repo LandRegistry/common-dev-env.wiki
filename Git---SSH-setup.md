@@ -13,10 +13,23 @@ eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_rsa
 ```
 
-Repeat the `ssh-add` line for each key, changing the filename as appropriate.
+Repeat the `ssh-add` line for each private key you have, changing the filename as appropriate.
 
 ### Windows
 
 Copy the contents of [this script snippet](snippets#wslgitbash-ssh-agent) into your `.bash_profile`, `.bashrc`, `.profile` or equivalent, this will ensure all your keys get loaded into the agent (and only one agent executable ever runs).
 
 Note that the script assumes that all the keys are placed in `~/.ssh` and all their names end in `_rsa`. If not, you will need to modify the script accordingly to load the right filenames.
+
+#### WSL2 alternative
+
+```shell
+sudo apt install keychain # Or the equivalent for your distro of choice
+```
+
+And add the following lines to `~/.bashrc`:
+
+```bash
+keychain --nogui $HOME/.ssh/*_rsa
+source $HOME/.keychain/$HOSTNAME-sh
+```
