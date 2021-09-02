@@ -28,7 +28,7 @@ Ubuntu is the suggested distribution. Note that due to an SSH forwarding bug, if
 
 ## Windows Subsystem for Linux 2
 
-TBC
+It should "just work", with Docker Desktop's WSL2 integration turned on, and Ruby/Git installed via your distro's package manager or whatever mechanism you prefer.
 
 ## Git Bash
 
