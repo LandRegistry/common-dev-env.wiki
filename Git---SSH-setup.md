@@ -27,9 +27,9 @@ Note that the script assumes that all the keys are placed in `~/.ssh` and all th
 sudo apt install keychain # Or the equivalent for your distro of choice
 ```
 
-And add the following lines to `~/.bashrc`:
+And add the following lines to `~/.bashrc` or `~/.zshrc`:
 
 ```bash
 keychain --nogui $HOME/.ssh/*_rsa
-source $HOME/.keychain/$HOSTNAME-sh
+source $HOME/.keychain/$HOSTNAME-sh # Under ZSH, the variable is just $HOST
 ```
