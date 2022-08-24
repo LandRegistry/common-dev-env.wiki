@@ -2,7 +2,11 @@ All the instructions in the README and the scripts run by the dev-env itself ass
 
 After extensive testing, here are several configurations that work with most or all dev-env features. All testing was done in Windows 10, although the Git Bash and Vagrant options may work with Windows 7.
 
-## Windows Subsystem for Linux
+## Windows Subsystem for Linux 2
+
+It should "just work", with Docker Desktop's WSL2 integration turned on, and Ruby/Git installed via your distro's package manager or whatever mechanism you prefer.
+
+## Windows Subsystem for Linux 1
 
 Ubuntu is the suggested distribution. Note that due to an SSH forwarding bug, if your Windows 10 version is 1803 or earlier, you should use Ubuntu 16.04 (there is a specific entry for it in the store). If you are on Windows 10 1809 to 20H1, then Ubuntu 18.04 is recommended (20.04 has [compatibility issues](https://github.com/microsoft/WSL/issues/4898) with WSL1). Windows 10 20H2 onwards can use the latest.
 
@@ -25,10 +29,6 @@ Ubuntu is the suggested distribution. Note that due to an SSH forwarding bug, if
   Simply create the symlinks like so:
     * `sudo ln -s '/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe' /usr/local/bin/docker`
     * `sudo ln -s '/mnt/c/Program Files/Docker/Docker/resources/bin/docker-compose.exe' /usr/local/bin/docker-compose`
-
-## Windows Subsystem for Linux 2
-
-It should "just work", with Docker Desktop's WSL2 integration turned on, and Ruby/Git installed via your distro's package manager or whatever mechanism you prefer.
 
 ## Git Bash
 
