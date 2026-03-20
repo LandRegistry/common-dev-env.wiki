@@ -1,3 +1,4 @@
+```shell
 env="$HOME/.ssh/agent.env"
 export SSH_AUTH_SOCK="/tmp/ssh-agent.$USER"
 export SSH_AGENT_PID=""
@@ -47,3 +48,5 @@ else
 fi
 
 unset env
+
+```
