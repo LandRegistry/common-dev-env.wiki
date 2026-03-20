@@ -18,7 +18,13 @@ agent_load_env() {
 }
 
 agent_start() {
-    echo "[debug] Starting CLEAN agent..."
+    # unique socket path avoids collisions
+    export SSH_AUTH_SOCK="/tmp/ssh-agent.$USER.$$"
+
+    # remove old socket if leftover
+    [ -S "$SSH_AUTH_SOCK" ] && rm -f "$SSH_AUTH_SOCK"
+
+    echo "[debug] starting CLEAN agent at $SSH_AUTH_SOCK"
     ( umask 077; ssh-agent -a "$SSH_AUTH_SOCK" -s > "$env" )
     . "$env" 2>/dev/null
 }
