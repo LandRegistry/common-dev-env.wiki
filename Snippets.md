@@ -1,50 +1,49 @@
-## WSL/GitBash ssh agent
-```shell
-# Note: ~/.ssh/environment should not be used, as it
-#       already has a different purpose in SSH.
-
-env=~/.ssh/agent.env
-
-# Note: Don't bother checking SSH_AGENT_PID. It's not used
-#       by SSH itself, and it might even be incorrect
-#       (for example, when using agent-forwarding over SSH).
+env="$HOME/.ssh/agent.env"
+export SSH_AUTH_SOCK="/tmp/ssh-agent.$USER"
+export SSH_AGENT_PID=""
 
 agent_is_running() {
-    if [ "$SSH_AUTH_SOCK" ]; then
-        # ssh-add returns:
-        #   0 = agent running, has keys
-        #   1 = agent running, no keys
-        #   2 = agent not running
-        ssh-add -l >/dev/null 2>&1 || [ $? -eq 1 ]
-    else
-        false
-    fi
-}
+    [ -n "$SSH_AUTH_SOCK" ] || return 1
 
-agent_has_keys() {
     ssh-add -l >/dev/null 2>&1
+    rc=$?
+    [ "$rc" -eq 0 ] || [ "$rc" -eq 1 ]
 }
 
 agent_load_env() {
-    . "$env" >/dev/null
+    if [ -f "$env" ]; then
+        . "$env" 2>/dev/null
+    fi
 }
 
 agent_start() {
-    (umask 077; ssh-agent >"$env")
-    . "$env" >/dev/null
+    echo "[debug] Starting CLEAN agent..."
+    ( umask 077; ssh-agent -a "$SSH_AUTH_SOCK" -s > "$env" )
+    . "$env" 2>/dev/null
 }
 
-if ! agent_is_running; then
-    agent_load_env
-fi
+add_keys_if_present() {
+    local keys=()
+    for k in "$HOME"/.ssh/*_rsa "$HOME"/.ssh/id_rsa; do
+        [ -f "$k" ] && keys+=("$k")
+    done
+    [ ${#keys[@]} -gt 0 ] && ssh-add "${keys[@]}"
+}
 
-# add all keys
+# --- main ---
+
+agent_is_running || agent_load_env
+
 if ! agent_is_running; then
     agent_start
-    ssh-add ~/.ssh/*_rsa
-elif ! agent_has_keys; then
-    ssh-add ~/.ssh/*_rsa
+fi
+
+if ! agent_is_running; then
+    echo "[debug] FAILED: agent still not running"
+else
+    if ! ssh-add -l >/dev/null 2>&1; then
+        add_keys_if_present
+    fi
 fi
 
 unset env
-```
